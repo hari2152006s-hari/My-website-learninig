@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Village Weather — Smart Farming Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>🌾 Village Weather <small>Smart Farming Assistant</small></h1>
+    <div class="search">
+      <label for="q" class="sr">Search for a village, town or city</label>
+      <input id="q" type="search" placeholder="Search village, town or city" autocomplete="off">
+      <button id="searchBtn">Search</button>
+    </div>
+    <ul id="results" class="results" hidden></ul>
+    <p class="quick"><button id="porayarBtn" type="button">📍 Porayar</button>
+      <details><summary>Search not working? Enter latitude and longitude</summary>
+        <label class="sr" for="lat">Latitude</label><input id="lat" inputmode="decimal" placeholder="Latitude, e.g. 11.02">
+        <label class="sr" for="lon">Longitude</label><input id="lon" inputmode="decimal" placeholder="Longitude, e.g. 79.83">
+        <button id="coordsBtn" type="button">Show weather</button>
+      </details></p>
+  </header>
+
+  <main>
+    <div id="loading" class="status" hidden><span class="spinner"></span> Getting weather…</div>
+    <div id="error" class="status error" hidden>
+      <p id="errorText"></p>
+      <button id="retryBtn">Try again</button>
+    </div>
+
+    <div id="content" hidden>
+      <section class="place">
+        <div>
+          <h2 id="placeName"></h2>
+          <p id="placeSub"></p>
+        </div>
+        <button id="refreshBtn">🔄 Refresh</button>
+      </section>
+
+      <section class="card now" aria-labelledby="nowTitle">
+        <h3 id="nowTitle">Weather now</h3>
+        <div class="now-main">
+          <div id="nowIcon" class="big-icon" aria-hidden="true"></div>
+          <div><div id="nowTemp" class="big-temp"></div><div id="nowDesc"></div></div>
+        </div>
+        <dl id="nowStats" class="stats"></dl>
+        <p class="note" id="nowNote"></p>
+      </section>
+
+      <section class="card farm" aria-labelledby="farmTitle">
+        <h3 id="farmTitle">Weather for Farmers</h3>
+        <ul id="farmList"></ul>
+        <p class="note">This is general weather information, not crop-specific advice. Check your soil and field conditions yourself before deciding on irrigation or field work. For official advice, contact your local agriculture office or Krishi Vigyan Kendra (KVK), or see the
+          <a href="https://mausam.imd.gov.in/" target="_blank" rel="noopener">India Meteorological Department</a> and
+          <a href="https://agritech.tnau.ac.in/" target="_blank" rel="noopener">TNAU Agritech Portal</a>.
+          Official weather warnings are not loaded in this app.</p>
+      </section>
+
+      <section class="card" aria-labelledby="hourTitle">
+        <h3 id="hourTitle">Today, hour by hour</h3>
+        <p class="note">Forecast values, not measured. Blue bars show forecast rain in mm.</p>
+        <div id="hourly" class="hourly"></div>
+      </section>
+
+      <section class="card" aria-labelledby="dayTitle">
+        <h3 id="dayTitle">Next 7 days</h3>
+        <div id="daily" class="daily"></div>
+        <p class="note">Rain amounts are forecast, not measured. A rain chance (%) is how likely rain is at this place. It does not mean that percentage of your field will get rain, and it is not a guarantee.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0). Location search by Open-Meteo Geocoding. Free for non-commercial use; check their terms before any commercial use.</p>
+    <p id="updated"></p>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

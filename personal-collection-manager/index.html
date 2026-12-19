@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Collection Manager</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">PC</span>
+        <div>
+          <h1 class="app-title">Personal Collection Manager</h1>
+          <p class="app-subtitle">Track, value, and organize your personal items</p>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        id="theme-toggle"
+        class="theme-toggle"
+        aria-pressed="false"
+        aria-label="Switch to dark theme"
+      >
+        <span class="theme-icon" aria-hidden="true">🌙</span>
+        <span class="theme-label">Dark mode</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container dashboard-main">
+    <div class="dashboard-grid">
+      <section class="panel form-panel" aria-labelledby="form-heading">
+        <div class="panel-header">
+          <h2 id="form-heading" class="panel-title">Add Collection Item</h2>
+          <p class="panel-description">
+            Enter item details below. Fields marked with <span class="required-mark" aria-hidden="true">*</span><span class="sr-only">an asterisk</span> are required.
+          </p>
+        </div>
+
+        <form id="item-form" class="item-form" novalidate>
+          <div id="form-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+
+          <div class="form-field">
+            <label for="item-name" class="field-label">
+              Item Name <span class="required-mark" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="text"
+              id="item-name"
+              name="name"
+              class="field-control"
+              placeholder="e.g., Mechanical Keyboard"
+              autocomplete="off"
+              required
+              aria-describedby="error-name"
+            />
+            <p id="error-name" class="error-message" role="alert"></p>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="item-category" class="field-label">
+                Category <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <select
+                id="item-category"
+                name="category"
+                class="field-control"
+                required
+                aria-describedby="error-category"
+              >
+                <option value="">Select category</option>
+                <option value="Products">Products</option>
+                <option value="Gadgets">Gadgets</option>
+                <option value="Books">Books</option>
+                <option value="Games">Games</option>
+              </select>
+              <p id="error-category" class="error-message" role="alert"></p>
+            </div>
+
+            <div class="form-field">
+              <label for="item-status" class="field-label">
+                Status <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <select
+                id="item-status"
+                name="status"
+                class="field-control"
+                required
+                aria-describedby="error-status"
+              >
+                <option value="">Select status</option>
+                <option value="Owned">Owned</option>
+                <option value="Wishlist">Wishlist</option>
+                <option value="Lent Out">Lent Out</option>
+                <option value="Sold">Sold</option>
+              </select>
+              <p id="error-status" class="error-message" role="alert"></p>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="item-price" class="field-label">
+                Price (USD) <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="text"
+                inputmode="decimal"
+                id="item-price"
+                name="price"
+                class="field-control"
+                placeholder="0.00"
+                autocomplete="off"
+                required
+                aria-describedby="error-price"
+              />
+              <p id="error-price" class="error-message" role="alert"></p>
+            </div>
+
+            <div class="form-field">
+              <label for="item-date" class="field-label">
+                Purchase Date <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="date"
+                id="item-date"
+                name="purchaseDate"
+                class="field-control"
+                required
+                aria-describedby="error-date"
+              />
+              <p id="error-date" class="error-message" role="alert"></p>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="item-description" class="field-label">
+              Description <span class="optional-tag">(Optional)</span>
+            </label>
+            <textarea
+              id="item-description"
+              name="description"
+              class="field-control field-textarea"
+              rows="3"
+              placeholder="Condition, edition, serial number, or notes..."
+              aria-describedby="error-description"
+            ></textarea>
+            <p id="error-description" class="error-message" role="alert"></p>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="submit-btn" class="btn btn-primary">
+              Add Item
+            </button>
+            <button type="button" id="reset-btn" class="btn btn-secondary">
+              Reset
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel collection-panel" aria-labelledby="collection-heading">
+        <div class="panel-header collection-header">
+          <div>
+            <h2 id="collection-heading" class="panel-title">Your Collection</h2>
+            <p class="panel-description">
+              Collection overview, search, and item management
+            </p>
+          </div>
+          <span class="stage-badge">Stage 2 Preview</span>
+        </div>
+
+        <div class="collection-placeholder">
+          <div class="placeholder-icon" aria-hidden="true">📦</div>
+          <h3 class="placeholder-title">Collection Items Coming in Stage 2</h3>
+          <p class="placeholder-text">
+            Submitted items, search and category filters, total collection value, and edit/delete controls will appear here in Stage 2.
+          </p>
+          <ul class="placeholder-list">
+            <li>Validated items from the form on the left will populate this workspace</li>
+            <li>Filter by category, status, or keyword search</li>
+            <li>Track total collection count and value at a glance</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

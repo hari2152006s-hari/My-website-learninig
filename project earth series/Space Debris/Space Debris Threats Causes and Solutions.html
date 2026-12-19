@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <title>Space Debris: Threats, Causes, and Solutions</title>
+    <meta name="description" content="Explore the threats, causes, and potential solutions to the growing problem of space debris.">
+    <meta name="keywords" content="space debris, orbital junk, space pollution, satellite collision">
+     <style>
+        :root {
+               --bg: #ffffff;
+               --surface: #ffffff;
+               --surface-tint: #c8c9f6;
+               --primary: #3237c2;
+               --primary-dark: #232791;
+               --accent: rgb(129, 55, 239);
+               --accent-soft: #ece8ff;
+               --text: #1f2937;
+               --muted: #4b5563;
+               --border: #d9daf8;
+               --radius: 14px;
+               --shadow: 0 8px 24px rgba(50, 55, 194, 0.1);
+            }
+            * {
+                box-sizing: border-box;
+            }
+            body {
+                margin: 0;
+                background-color: var(--bg);
+                color: var(--text);
+                font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+                line-height: 1.65;
+            }
+            header {
+                background-color: var(--surface-tint);
+                padding: 1.5rem 1.25rem 1.25rem;
+                border-bottom: 4px solid var(--primary);
+                text-align: center;
+            }
+            header h1 {
+                margin: 0 auto 1rem;
+                max-width: 960px;
+                padding: 0.9rem 1.5rem;
+                background-color: var(--primary);
+                color: #ffffff;
+                font-size: clamp(1.6rem, 3vw, 2.3rem);
+                border-radius: var(--radius);
+                box-shadow: var(--shadow);
+            }
+            nav ul {
+                list-style: none;
+                margin: 0;
+                padding: 0;
+                display: flex;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 0.75rem;
+            }
+            nav a {
+                display: inline-block;
+                padding: 0.45rem 1.1rem;
+                background-color: var(--surface);
+                color: var(--primary);
+                text-decoration: none;
+                font-weight: 600;
+                border-radius: 999px;
+                border: 2px solid var(--primary);
+                transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+            }
+            nav a:hover {
+                background-color: var(--accent);
+                border-color: var(--accent);
+                color: #ffffff;
+            }
+            main {
+                max-width: 960px;
+                margin: 2rem auto;
+                padding: 0 1.25rem;
+                display: flex;
+                flex-direction: column;
+                gap: 2rem;
+            }
+            section {
+                background-color: var(--surface);
+                border: 1px solid var(--border);
+                border-top: 5px solid var(--accent);
+                border-radius: var(--radius);
+                padding: 1.75rem;
+                box-shadow: var(--shadow);
+            }
+            h2 {
+                margin-top: 0;
+                color: var(--primary);
+                font-size: 1.65rem;
+                border-bottom: 2px solid var(--surface-tint);
+                padding-bottom: 0.4rem;
+            }
+            mark {
+                background-color: var(--accent-soft);
+                color: #2b1d66;
+                padding: 0.1em 0.35em;
+                border-radius: 4px;
+            }
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin: 1.25rem auto 0;
+                border-radius: 10px;
+                overflow: hidden;
+                border: 1px solid var(--border);
+            }
+            th, td {
+                border: 1px solid var(--border);
+                text-align: left;
+                padding: 0.75rem 1rem;
+            }
+            th {
+                background-color: var(--accent);
+                color: #ffffff;
+                font-weight: 600;
+            }
+            td {
+                background-color: var(--surface);
+            }
+            tbody tr:hover td {
+                background-color: #f6f6fe;
+            }
+            img, video {
+                display: block;
+                max-width: 100%;
+                margin: 1.25rem auto;
+                border-radius: 12px;
+                box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            }
+            .paper-card {
+                background-color: #f8f8ff;
+                border: 1px solid var(--border);
+                border-left: 5px solid var(--primary);
+                border-radius: 10px;
+                padding: 1.25rem 1.5rem;
+            }
+            .paper-card h3 {
+                margin-top: 0;
+                margin-bottom: 0.35rem;
+                color: var(--primary-dark);
+            }
+            .paper-meta {
+                margin-top: 0;
+                color: var(--muted);
+                font-size: 0.95rem;
+            }
+            .paper-link {
+                display: inline-block;
+                margin-top: 0.5rem;
+                padding: 0.5rem 1.1rem;
+                background-color: var(--primary);
+                color: #ffffff;
+                text-decoration: none;
+                font-weight: 600;
+                border-radius: 8px;
+                transition: background-color 0.2s ease;
+            }
+            .paper-link:hover {
+                background-color: var(--accent);
+            }
+            footer {
+                background-color: var(--surface-tint);
+                border-top: 4px solid var(--accent);
+                text-align: center;
+                padding: 1.5rem 1.25rem;
+                margin-top: 2.5rem;
+                color: var(--text);
+            }
+            footer a {
+                color: var(--primary);
+                font-weight: 600;
+            }
+        </style>
+</head>
+<body>
+    <header>
+        <h1>Space Debris: Threats, Causes, and Solutions</h1>
+        <nav>
+            <ul>
+                <li><a href="#threats">Threats</a></li>
+                <li><a href="#causes">Causes</a></li>
+                <li><a href="#solutions">Solutions</a></li>
+                <li><a href="#research">Research Paper</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section id="threats">
+            <h2>Threats</h2>
+            <img src="images/Earth_surrounded_by_space_debris.png" alt="Space Debris Threats" style="width: 50%; height: auto;">
+            <p><b>Space debris</b> poses several significant<big> threats to</big> <mark>the safety and sustainability</mark> <b>of space operations:</b></p>
+            <video controls autoplay loop muted style="width: 100%; height: auto;">
+                <source src="videos/Create_video_using_images_1ab3133d.mp4" type="video/mp4">
+            </video >
+            <table border="1" style="width: 80%; border-collapse: collapse;" spacing="5">
+                <thead>
+                    <tr>
+                        <th>Threat</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><b>Collision Risk</b></td>
+                        <td>Space debris can <mark>collide with operational satellites</mark>, causing <b>damage or destruction</b>.</td>
+                    </tr>
+                    <tr>
+                        <td><b>Operational Hazards</b></td>
+                        <td>Debris can interfere with <big>spacecraft operations</big>, leading to <mark>mission failures</mark>.</td>
+                    </tr>
+                    <tr>
+                        <td><b>Increased Costs</b></td>
+                        <td>The need for <i>debris mitigation</i> and <i>avoidance maneuvers</i> <mark>increases operational costs</mark>.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        <section id="causes">
+            <h2>Causes</h2>
+            <img src="images/Satellites_colliding_in_Earth_orbit.png" alt="Causes of Space Debris" style="width: 50%; height: auto;">
+            <p><b>Space debris</b> is generated by <big>various human activities</big> <mark>in space:</mark></p>
+            <video controls autoplay loop muted style="width: 100%; height: auto;">
+                <source src="videos/Generating_rotating_earth_video_381c0544.mp4" type="video/mp4">
+            </video>
+            <table border="1" style="width: 80%; border-collapse: collapse;" spacing="5">
+                <thead>
+                    <tr>
+                        <th>Cause</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><b>Satellite Fragmentation</b></td>
+                        <td>Breakup of satellites due to <mark>collisions or explosions</mark> contributes to <b>debris</b>.</td>
+                    </tr>
+                    <tr>
+                        <td><b>Rocket Stages</b></td>
+                        <td><big>Discarded rocket stages</big> remain in orbit and <mark>add to the debris population</mark>.</td>
+                    </tr>
+                    <tr>
+                        <td><b>Defunct Satellites</b></td>
+                        <td><i>Non-operational satellites</i> that are left in orbit become <mark>space debris</mark>.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        <section id="solutions">
+            <h2>Solutions</h2>
+            <img src="images/Spacecraft_collecting_satellit.png" alt="Solutions to Space Debris" style="width: 50%; height: 50;">
+            <p><b>Several approaches</b> are being explored to <big>address</big> the <mark>space debris challenge:</mark></p>
+             <video controls autoplay loop muted style="width: 100%; height: auto; margin: 10px auto;">
+                <source src="videos/Satellite_catching_damaged_satel…_e5d7cd0e_t0-4.9.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <table border="1" style="width: 80%; border-collapse: collapse;" spacing="5">
+                <thead>
+                    <tr>
+                        <th>Solution</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><b>Active Debris Removal</b></td>
+                        <td>Technologies to <mark>capture and remove debris</mark> from <big>orbit</big>.</td>
+                    </tr>
+                    <tr>
+                        <td><b>Improved Satellite Design</b></td>
+                        <td>Designing satellites to <mark>minimize debris generation</mark> and facilitate <i>deorbiting</i>.</td>
+                    </tr>
+                    <tr>
+                        <td><b>International Regulations</b></td>
+                        <td>Implementing <big>global policies</big> to manage space debris and promote <mark>responsible behavior</mark>.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        <section id="research">
+            <h2>Related Research Paper</h2>
+            <p>Peer-reviewed orbital modeling confirms why <mark>mitigation alone is not enough</mark> and why active debris removal is critical for long-term space sustainability:</p>
+            <div class="paper-card">
+                <h3>Risks in Space from Orbiting Debris</h3>
+                <p class="paper-meta"><b>Authors:</b> J.-C. Liou &amp; Nicholas L. Johnson &bull; <b>Journal:</b> <i>Science</i>, Vol. 311, Issue 5759, pp. 340&ndash;341 (2006)</p>
+                <p>Using NASA orbital debris models, this study demonstrates that the debris population in Low Earth Orbit (LEO) has reached a point where <mark>mutual collisions between existing objects</mark> can drive self-sustaining debris growth even if no new satellites are launched. To stabilize the orbital environment, the authors conclude that <mark>active removal of large defunct objects</mark> (such as spent rocket bodies and non-operational satellites) is required alongside post-mission disposal guidelines.</p>
+                <a class="paper-link" href="https://doi.org/10.1126/science.1121337" target="_blank" rel="noopener noreferrer">Read Paper (DOI: 10.1126/science.1121337)</a>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p><b>Author:</b> Hari | &copy; 2026 <i>Hero Fusion Tamil</i></p>
+        <p><small><a href="mailto:hari@example.com">hari@example.com</a></small></p>
+    </footer>
+</body>
+</html>

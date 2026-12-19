@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Portfolio &amp; Digital Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Preview Banner (shown only when previewing unsaved editor changes) -->
+  <div id="preview-banner" class="preview-banner" hidden role="region" aria-label="Preview mode controls">
+    <div class="container preview-banner-inner">
+      <div class="preview-banner-text">
+        <span class="preview-badge">Preview Mode</span>
+        <span>You are viewing unsaved changes.</span>
+      </div>
+      <div class="preview-banner-actions">
+        <button type="button" id="preview-back-btn" class="btn btn-secondary btn-sm">Back to Editor</button>
+        <button type="button" id="preview-save-btn" class="btn btn-primary btn-sm">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Public Site Header -->
+  <header id="site-header" class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="nav-brand">Alex Rivera</a>
+
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="mobile-menu-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-list" id="nav-list">
+          <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+          <li><a href="#education" class="nav-link" data-section="education">Education</a></li>
+          <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+          <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+          <li><a href="#achievements" class="nav-link" data-section="achievements">Achievements</a></li>
+          <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+        </ul>
+        <button type="button" id="open-editor-btn" class="btn btn-outline btn-sm edit-profile-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+          </svg>
+          <span>Edit Profile</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Public Profile View -->
+  <main id="main-content" class="public-view">
+    <div id="top"></div>
+
+    <!-- Hero / Profile Section -->
+    <section id="hero" class="section hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow" id="hero-eyebrow">Digital Profile &amp; Portfolio</p>
+          <h1 id="hero-name" class="hero-name"></h1>
+          <p id="hero-headline" class="hero-headline"></p>
+          <p id="hero-intro" class="hero-intro"></p>
+          <div class="hero-actions" id="hero-actions">
+            <a href="#projects" class="btn btn-primary" id="hero-projects-btn">View Projects</a>
+            <button type="button" class="btn btn-secondary" id="hero-resume-btn" hidden>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Download Resume</span>
+            </button>
+            <a href="#contact" class="btn btn-ghost" id="hero-contact-btn">Get in Touch</a>
+          </div>
+        </div>
+        <div class="hero-media">
+          <div class="avatar-frame" id="hero-avatar-frame">
+            <img id="hero-photo" class="hero-photo" alt="" hidden />
+            <div id="hero-avatar-fallback" class="avatar-fallback" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="section" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="about-heading" class="section-title">About Me</h2>
+        </div>
+        <div id="about-body" class="about-body prose"></div>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="section section-alt" aria-labelledby="education-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="education-heading" class="section-title">Education</h2>
+        </div>
+        <div id="education-list" class="timeline-list"></div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section" aria-labelledby="skills-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="skills-heading" class="section-title">Skills</h2>
+        </div>
+        <div id="skills-grid" class="skills-grid"></div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section section-alt" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="projects-heading" class="section-title">Projects</h2>
+        </div>
+        <div id="projects-grid" class="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="achievements" class="section" aria-labelledby="achievements-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="achievements-heading" class="section-title">Achievements</h2>
+        </div>
+        <div id="achievements-list" class="achievements-list"></div>
+      </div>
+    </section>
+
+    <!-- Resume & Contact Section -->
+    <section id="contact" class="section section-alt" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="contact-heading" class="section-title">Resume &amp; Contact</h2>
+        </div>
+        <div class="contact-layout">
+          <div id="resume-card" class="card resume-card">
+            <div class="resume-card-info">
+              <h3 class="card-title">Resume</h3>
+              <p id="resume-meta" class="muted-text"></p>
+            </div>
+            <div class="resume-card-actions">
+              <button type="button" id="public-resume-download-btn" class="btn btn-primary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>Download PDF</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="contact-card" class="card contact-card">
+            <h3 class="card-title">Connect</h3>
+            <ul id="contact-links-list" class="contact-links-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer">
+    <div class="container footer-inner">
+      <p id="footer-copy" class="footer-copy"></p>
+      <p class="footer-note">Stored locally in your browser &middot; No external backend required</p>
+    </div>
+  </footer>
+
+  <!-- Built-in Editing Dashboard -->
+  <section id="editor-view" class="editor-view" hidden aria-label="Profile Editing Dashboard">
+    <div class="editor-topbar">
+      <div class="container editor-topbar-inner">
+        <div class="editor-topbar-left">
+          <button type="button" id="editor-back-btn" class="btn btn-ghost btn-sm">
+            &larr; Back to Public Profile
+          </button>
+          <span class="editor-title-divider" aria-hidden="true"></span>
+          <h1 class="editor-heading">Profile Dashboard</h1>
+          <span id="editor-dirty-badge" class="dirty-badge" hidden>Unsaved changes</span>
+        </div>
+        <div class="editor-topbar-actions">
+          <button type="button" id="editor-reset-btn" class="btn btn-ghost-danger btn-sm">Reset Demo Data</button>
+          <button type="button" id="editor-cancel-btn" class="btn btn-secondary btn-sm">Cancel</button>
+          <button type="button" id="editor-preview-btn" class="btn btn-outline btn-sm">Preview</button>
+          <button type="button" id="editor-save-btn" class="btn btn-primary btn-sm">Save Changes</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="container editor-layout">
+      <aside class="editor-sidebar" aria-label="Editing sections">
+        <nav class="editor-nav">
+          <button type="button" class="editor-tab is-active" data-tab="profile">Profile &amp; Photo</button>
+          <button type="button" class="editor-tab" data-tab="education">Education</button>
+          <button type="button" class="editor-tab" data-tab="skills">Skills</button>
+          <button type="button" class="editor-tab" data-tab="projects">Projects</button>
+          <button type="button" class="editor-tab" data-tab="achievements">Achievements</button>
+          <button type="button" class="editor-tab" data-tab="contact">Resume &amp; Links</button>
+        </nav>
+
+        <div class="editor-storage-box">
+          <p class="storage-label">Browser Storage</p>
+          <p id="storage-usage-text" class="storage-value">Calculating...</p>
+          <p class="storage-hint">Changes are saved to localStorage in this browser.</p>
+        </div>
+      </aside>
+
+      <div class="editor-main">
+        <!-- Tab: Profile & Photo -->
+        <div class="editor-panel is-active" data-panel="profile">
+          <div class="panel-header">
+            <h2>Profile &amp; Photo</h2>
+            <p class="panel-subtitle">Update your name, headline, introduction, biography, and profile photo.</p>
+          </div>
+
+          <div class="form-card">
+            <div class="photo-upload-row">
+              <div class="editor-avatar-preview">
+                <img id="editor-photo-preview" alt="Profile photo preview" hidden />
+                <div id="editor-photo-fallback" class="avatar-fallback avatar-fallback-sm"></div>
+              </div>
+              <div class="photo-upload-controls">
+                <label class="form-label" for="input-photo-file">Profile Photo</label>
+                <div class="inline-actions">
+                  <label class="btn btn-secondary btn-sm file-btn">
+                    Upload Image
+                    <input type="file" id="input-photo-file" accept="image/*" hidden />
+                  </label>
+                  <button type="button" id="remove-photo-btn" class="btn btn-ghost-danger btn-sm">Remove Photo</button>
+                </div>
+                <p class="field-hint">Images are automatically resized to save browser storage space.</p>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="input-name">Full Name <span class="required">*</span></label>
+                <input type="text" id="input-name" class="form-input" maxlength="80" placeholder="e.g., Alex Rivera" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="input-headline">Headline</label>
+                <input type="text" id="input-headline" class="form-input" maxlength="120" placeholder="e.g., Computer Science Student &amp; Frontend Builder" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="input-intro">Short Introduction</label>
+              <textarea id="input-intro" class="form-textarea" rows="3" maxlength="320" placeholder="A brief 1-2 sentence introduction shown in your hero section."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="input-about">About Me</label>
+              <textarea id="input-about" class="form-textarea" rows="6" maxlength="2500" placeholder="Write about your interests, focus areas, and what you enjoy building. Separate paragraphs with a blank line."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: Education -->
+        <div class="editor-panel" data-panel="education" hidden>
+          <div class="panel-header panel-header-row">
+            <div>
+              <h2>Education</h2>
+              <p class="panel-subtitle">Add degrees, coursework, or academic programs.</p>
+            </div>
+            <button type="button" id="add-education-btn" class="btn btn-primary btn-sm">+ Add Education</button>
+          </div>
+          <div id="editor-education-list" class="repeater-list"></div>
+        </div>
+
+        <!-- Tab: Skills -->
+        <div class="editor-panel" data-panel="skills" hidden>
+          <div class="panel-header panel-header-row">
+            <div>
+              <h2>Skills</h2>
+              <p class="panel-subtitle">Organize your skills into categories. Enter skills separated by commas.</p>
+            </div>
+            <button type="button" id="add-skill-group-btn" class="btn btn-primary btn-sm">+ Add Category</button>
+          </div>
+          <div id="editor-skills-list" class="repeater-list"></div>
+        </div>
+
+        <!-- Tab: Projects -->
+        <div class="editor-panel" data-panel="projects" hidden>
+          <div class="panel-header panel-header-row">
+            <div>
+              <h2>Projects</h2>
+              <p class="panel-subtitle">Showcase your work with descriptions, technologies, visuals, and links.</p>
+            </div>
+            <button type="button" id="add-project-btn" class="btn btn-primary btn-sm">+ Add Project</button>
+          </div>
+          <div id="editor-projects-list" class="repeater-list"></div>
+        </div>
+
+        <!-- Tab: Achievements -->
+        <div class="editor-panel" data-panel="achievements" hidden>
+          <div class="panel-header panel-header-row">
+            <div>
+              <h2>Achievements</h2>
+              <p class="panel-subtitle">Highlight awards, honors, scholarships, or notable milestones.</p>
+            </div>
+            <button type="button" id="add-achievement-btn" class="btn btn-primary btn-sm">+ Add Achievement</button>
+          </div>
+          <div id="editor-achievements-list" class="repeater-list"></div>
+        </div>
+
+        <!-- Tab: Resume & Links -->
+        <div class="editor-panel" data-panel="contact" hidden>
+          <div class="panel-header">
+            <h2>Resume &amp; Contact Links</h2>
+            <p class="panel-subtitle">Upload a PDF resume and manage your public contact links.</p>
+          </div>
+
+          <div class="form-card">
+            <h3 class="form-card-title">Resume (PDF)</h3>
+            <div class="resume-upload-box">
+              <div>
+                <p id="editor-resume-status" class="resume-status-text">No resume uploaded.</p>
+                <p class="field-hint">
+                  Demo limitation: PDFs are stored in browser localStorage (max 1.5 MB). Larger files should be hosted externally in a future version.
+                </p>
+              </div>
+              <div class="inline-actions">
+                <label class="btn btn-secondary btn-sm file-btn">
+                  Upload / Replace PDF
+                  <input type="file" id="input-resume-file" accept="application/pdf,.pdf" hidden />
+                </label>
+                <button type="button" id="editor-resume-download-btn" class="btn btn-outline btn-sm" hidden>Download</button>
+                <button type="button" id="remove-resume-btn" class="btn btn-ghost-danger btn-sm" hidden>Remove</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-card">
+            <h3 class="form-card-title">Primary Contact</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="input-email">Email Address</label>
+                <input type="email" id="input-email" class="form-input" placeholder="you@example.com" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="input-github">GitHub URL</label>
+                <input type="url" id="input-github" class="form-input" placeholder="https://github.com/username" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="input-linkedin">LinkedIn URL</label>
+                <input type="url" id="input-linkedin" class="form-input" placeholder="https://linkedin.com/in/username" />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-card">
+            <div class="panel-header-row">
+              <h3 class="form-card-title">Other Social Links</h3>
+              <button type="button" id="add-social-link-btn" class="btn btn-secondary btn-sm">+ Add Link</button>
+            </div>
+            <div id="editor-social-links-list" class="repeater-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Confirmation Modal -->
+  <div id="confirm-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+    <div class="modal-dialog">
+      <h2 id="confirm-modal-title" class="modal-title">Confirm Action</h2>
+      <p id="confirm-modal-message" class="modal-message"></p>
+      <div class="modal-actions">
+        <button type="button" id="confirm-modal-cancel" class="btn btn-secondary btn-sm">Cancel</button>
+        <button type="button" id="confirm-modal-ok" class="btn btn-danger btn-sm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
